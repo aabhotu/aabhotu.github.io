@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>ChatGPT Wrapped 2026 — Thảo</title>
+<style>
+:root{--ink:#f7f4ef;--muted:#c9c2d0;--lime:#d5ff45;--pink:#ff78a8;--orange:#ff9d55;--violet:#a78bfa;--cyan:#7ce7e2;--bg:#101014}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#09090c;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+body{display:grid;place-items:center;overflow:hidden}
+.deck{width:min(100vw,460px);height:min(100dvh,900px);min-height:560px;position:relative;overflow:hidden;background:var(--bg);isolation:isolate}
+.story{position:absolute;inset:0;padding:34px 28px 88px;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:translateX(7%);pointer-events:none;transition:opacity .38s ease,transform .38s ease;overflow:hidden}
+.story.active{opacity:1;transform:translateX(0);pointer-events:auto;z-index:2}
+.story:before,.story:after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.story:before{inset:-25%;opacity:.32;background:repeating-radial-gradient(ellipse at 65% 45%,transparent 0 22px,rgba(255,255,255,.16) 23px 24px,transparent 25px 44px);transform:rotate(-18deg) scale(1.2)}
+.story:after{width:330px;height:330px;border-radius:44% 56% 62% 38%;right:-140px;top:15%;background:var(--orb,rgba(213,255,69,.22));filter:blur(2px);transform:rotate(25deg)}
+.s1{background:linear-gradient(145deg,#292052,#111018 65%,#362044);--orb:rgba(255,120,168,.42)}
+.s2{background:linear-gradient(150deg,#a8e6df,#227a83 48%,#102d3b);color:#102126;--orb:rgba(255,255,255,.34)}
+.s3{background:linear-gradient(145deg,#ffad67,#d94d68 58%,#662b58);--orb:rgba(255,225,116,.38)}
+.s4{background:linear-gradient(145deg,#1a1b28,#34365d 60%,#17111f);--orb:rgba(167,139,250,.4)}
+.s5{background:linear-gradient(145deg,#e4f35d,#8ebd46 55%,#285d4e);color:#172317;--orb:rgba(255,255,255,.34)}
+.s6{background:linear-gradient(145deg,#302047,#7c3977 60%,#e16d83);--orb:rgba(255,157,85,.34)}
+.s7{background:linear-gradient(145deg,#f3c8a0,#bb704c 48%,#3d2830);color:#251a1b;--orb:rgba(255,255,255,.32)}
+.s8{background:linear-gradient(145deg,#192d48,#326e91 58%,#132b40);--orb:rgba(124,231,226,.34)}
+.s9{background:linear-gradient(145deg,#282329,#62545a 55%,#17171c);--orb:rgba(255,120,168,.25)}
+.s10{background:linear-gradient(145deg,#d8b7ff,#8b6bc6 52%,#31244e);color:#201833;--orb:rgba(255,255,255,.34)}
+.s11{background:linear-gradient(145deg,#f7e9d1,#df8e58 55%,#763c45);color:#2a1c20;--orb:rgba(255,255,255,.36)}
+.s12{background:linear-gradient(145deg,#caff5a,#58a98a 52%,#173b47);color:#11251f;--orb:rgba(255,255,255,.32)}
+.s13{background:linear-gradient(145deg,#15151d,#302448 55%,#101014);--orb:rgba(213,255,69,.3)}
+.top{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.86}
+.mark{display:flex;gap:6px;align-items:center}.dot{width:7px;height:7px;background:currentColor;border-radius:50%}
+.kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:900;opacity:.82;margin:0 0 14px}
+h1{font-size:clamp(42px,11vw,64px);line-height:.94;letter-spacing:-.065em;margin:0 0 18px;font-weight:950;max-width:390px}
+h2{font-size:clamp(30px,8vw,45px);line-height:.98;letter-spacing:-.055em;margin:0 0 16px;font-weight:950}
+p{font-size:16px;line-height:1.48;max-width:365px;margin:0 0 13px}
+.big{font-size:clamp(62px,17vw,94px);line-height:.85;font-weight:950;letter-spacing:-.08em;margin:10px 0}
+.sub{font-size:13px;line-height:1.4;opacity:.82}
+.card{background:rgba(10,10,15,.18);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(10px);border-radius:22px;padding:17px 18px;margin-top:18px}
+.darktext .card{background:rgba(255,255,255,.22);border-color:rgba(20,20,20,.15)}
+.quote{font-size:clamp(24px,6vw,34px);line-height:1.08;font-weight:900;letter-spacing:-.04em}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pill{border:1px solid currentColor;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.list{display:grid;gap:10px;margin-top:18px}.item{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:750}.num{font-size:12px;font-weight:900;opacity:.7;width:24px}
+.bar{height:7px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;width:var(--w);background:currentColor;border-radius:9px}
+.stamp{font-size:11px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;display:inline-flex;align-items:center;gap:7px;border:1px solid currentColor;padding:8px 10px;border-radius:999px;margin-bottom:15px}
+.footer{position:absolute;bottom:25px;left:28px;right:28px;display:flex;align-items:center;justify-content:space-between;z-index:10}
+.controls{display:flex;gap:10px}.ctrl{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.22);color:white;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer;backdrop-filter:blur(8px)}
+.ctrl:disabled{opacity:.25;cursor:default}.progress{position:absolute;top:12px;left:28px;right:28px;display:flex;gap:4px;z-index:12}
+.progress span{height:3px;flex:1;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden}.progress span b{display:block;height:100%;width:0;background:white}.progress span.done b{width:100%}.progress span.current b{width:100%;animation:fill 0s linear}
+@keyframes fill{from{width:0}to{width:100%}}
+.hint{font-size:10px;opacity:.7;letter-spacing:.1em;text-transform:uppercase}
+.art{position:absolute;right:24px;bottom:115px;width:142px;height:142px;opacity:.85}
+.art svg{width:100%;height:100%;overflow:visible}
+.mini{font-size:12px;opacity:.8;margin-top:8px}
+a{color:inherit}
+@media(min-width:700px){.deck{height:min(92dvh,850px);border-radius:30px;box-shadow:0 25px 100px #0009}.story{padding:42px 38px 94px}.footer{left:38px;right:38px}.progress{left:38px;right:38px}}
+@media(prefers-reduced-motion:reduce){.story{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck" aria-label="ChatGPT Wrapped 2026">
+<div class="progress" id="progress"></div>
+
+<section class="story s1 active" data-name="Mở màn">
+ <div class="top"><span>CHATGPT WRAPPED</span><span>2026 · 01/13</span></div>
+ <div>
+  <div class="stamp">✦ Bản chân dung hội thoại</div>
+  <p class="kicker">Một năm của những câu hỏi không chịu đứng yên</p>
+  <h1>TÔI LÀ AI<br>TRONG MẮT<br>CHATGPT?</h1>
+  <p>Một người vừa muốn hiểu thế giới đến tận lõi, vừa có thể dành cả buổi để hỏi vì sao cái popup không chịu mở.</p>
+  <div class="pills"><span class="pill">curious by default</span><span class="pill">detail-oriented</span><span class="pill">slightly chaotic</span></div>
+ </div>
+ <div class="sub">Vuốt hoặc bấm mũi tên để mở 13 lát cắt của năm.</div>
+</section>
+
+<section class="story s2 darktext" data-name="Bản đồ tò mò">
+ <div class="top"><span>01 — YOUR WORLD</span><span>02/13</span></div>
+ <div>
+  <p class="kicker">Bản đồ những vùng đã khai phá</p><h2>Não bộ mở<br>quá nhiều tab.</h2>
+  <p>Không có một chủ đề duy nhất. Có hẳn một hệ sinh thái sở thích chạy song song:</p>
+  <div class="list">
+   <div><div class="item"><span class="num">01</span> Lập trình .NET · API · Redis · UI</div><div class="bar"><i style="--w:96%"></i></div></div>
+   <div><div class="item"><span class="num">02</span> Sách · trinh thám · triết học</div><div class="bar"><i style="--w:92%"></i></div></div>
+   <div><div class="item"><span class="num">03</span> Chứng khoán · tài chính · dữ liệu</div><div class="bar"><i style="--w:78%"></i></div></div>
+   <div><div class="item"><span class="num">04</span> Công cụ AI · dự án cá nhân</div><div class="bar"><i style="--w:74%"></i></div></div>
+   <div><div class="item"><span class="num">05</span> Đời sống · đồ dùng · những câu hỏi bất chợt</div><div class="bar"><i style="--w:69%"></i></div></div>
+  </div>
+ </div>
+ <div class="sub">Đây là thứ hạng biên tập từ lịch sử trò chuyện, không phải thống kê số lượt chính xác.</div>
+</section>
+
+<section class="story s3" data-name="Sách và bóng tối">
+ <div class="top"><span>02 — READING MODE</span><span>03/13</span></div>
+ <div>
+  <p class="kicker">Gu đọc sách</p><h2>Đừng chữa lành.<br>Hãy cho tôi<br>một cú twist.</h2>
+  <p>Trinh thám nặng đô, án mạng, bí ẩn khóa kín, động cơ đủ thuyết phục. Máu me không phải vấn đề; logic nhân vật mới là vấn đề.</p>
+  <div class="card"><div class="quote">“Nếu sắp chết đến nơi, sao không lấy đồ tiếp tế rồi đi xuyên rừng?”</div><p class="mini">Một phản biện sinh tồn dành cho nhân vật trong truyện. Tác giả xin phép được giải trình.</p></div>
+  <div class="pills"><span class="pill">Keigo</span><span class="pill">13.67</span><span class="pill">Hắc Lao thành</span><span class="pill">Thế giới của Sophie</span></div>
+ </div>
+ <div class="sub">Có thể chấp nhận spoiler nếu cần chuẩn bị tinh thần. Không chấp nhận nhân vật hành xử thiếu lý trí.</div>
+</section>
+
+<section class="story s4" data-name="Triết học">
+ <div class="top"><span>03 — DEEP THOUGHTS</span><span>04/13</span></div>
+ <div>
+  <p class="kicker">Plot twist học thuật</p><h2>Từ con ngựa<br>đến linh hồn<br>bất tử.</h2>
+  <p>Đang đọc <i>Thế giới của Sophie</i>, bỗng phải xử lý Plato, thế giới ý niệm, linh hồn, nhà nước lý tưởng, rồi quay sang Democritus, Heraclitus, Empedocles và Anaxagoras.</p>
+  <div class="card"><p class="quote">“Đọc mà lú.”</p><p class="mini">Nhưng vẫn hỏi tiếp. Hết triết gia này đến trường phái khác.</p></div>
+  <p>Phong cách học: không cần giả vờ hiểu. Chỗ nào rối thì dừng lại, bóc từng khái niệm.</p>
+ </div>
+ <div class="sub">Triết học được tiếp cận như debug một hệ thống: tìm đúng chỗ sai trước đã.</div>
+</section>
+
+<section class="story s5 darktext" data-name="Developer core">
+ <div class="top"><span>04 — DEVELOPER CORE</span><span>05/13</span></div>
+ <div>
+  <p class="kicker">Một ngày bình thường</p><h2>“BE không đổi<br>được thì sao?”</h2>
+  <p>API Gateway, localhost, UAT, Redis Hash, DataTables, popup trùng ID, điều hướng giữa page, giữ lại bộ lọc sau khi Back…</p>
+  <div class="card"><div class="quote">Không chỉ muốn code chạy.<br>Muốn hiểu vì sao nó chạy.</div></div>
+  <div class="pills"><span class="pill">CQRS</span><span class="pill">.NET</span><span class="pill">jQuery</span><span class="pill">Redis</span><span class="pill">API Gateway</span></div>
+ </div>
+ <div class="sub">Từ “lệnh run Docker” đến “bypass host/port thế nào” — đi từ thao tác tới bản chất.</div>
+</section>
+
+<section class="story s6" data-name="Câu cửa miệng">
+ <div class="top"><span>05 — MOST REPLAYED</span><span>06/13</span></div>
+ <div>
+  <p class="kicker">Những câu có tần suất xuất hiện trong tinh thần</p><h2>Thảo’s greatest hits.</h2>
+  <div class="list">
+   <div class="card"><div class="quote">“Là như nào?”</div><p class="mini">Yêu cầu giải thích đến tận gốc.</p></div>
+   <div class="card"><div class="quote">“Thế còn…?”</div><p class="mini">Câu hỏi phụ mở ra thêm 4 nhánh mới.</p></div>
+   <div class="card"><div class="quote">“Hai nói lại giúp tớ.”</div><p class="mini">Không ngại yêu cầu diễn giải lần hai.</p></div>
+   <div class="card"><div class="quote">“À không, ý tớ là…”</div><p class="mini">Đặc quyền hiệu chỉnh yêu cầu giữa đường.</p></div>
+  </div>
+ </div>
+ <div class="sub">Không phải hỏi nhiều. Là đang tinh chỉnh câu hỏi cho đúng thứ mình muốn biết.</div>
+</section>
+
+<section class="story s7 darktext" data-name="Những mâu thuẫn">
+ <div class="top"><span>06 — PLOT TWISTS</span><span>07/13</span></div>
+ <div>
+  <p class="kicker">Những nghịch lý rất Thảo</p><h2>Hai điều trái ngược.<br>Cùng đúng.</h2>
+  <div class="list">
+   <div class="item">📚 Muốn đọc hết sách đang có…</div><p>…nhưng vẫn canh hội sách, chờ giảm 50% để mua thêm.</p>
+   <div class="item">🧠 Muốn câu trả lời ngắn nhất…</div><p>…nhưng câu hỏi có thể đào sâu đến tận triết học Hy Lạp.</p>
+   <div class="item">🕵️ Muốn trinh thám logic…</div><p>…nhưng cũng muốn biết spoiler sớm để chuẩn bị tâm lý.</p>
+   <div class="item">⚙️ Muốn tối ưu hiệu năng…</div><p>…nhưng editor mới tạo thì phải khởi tạo ngay, không được lazy.</p>
+  </div>
+ </div>
+ <div class="sub">Một cá nhân. Nhiều yêu cầu tưởng xung đột. Tất cả đều có lý do.</div>
+</section>
+
+<section class="story s8" data-name="Nỗi ám ảnh">
+ <div class="top"><span>07 — ON REPEAT</span><span>08/13</span></div>
+ <div>
+  <p class="kicker">Những thứ cứ quay lại</p><h2>Không phải ám ảnh.<br>Là tiêu chuẩn.</h2>
+  <div class="card"><div class="quote">“Có cách nào tối ưu hơn không?”</div><p class="mini">Code phải gọn, luồng phải rõ, giải pháp phải hợp với ràng buộc thực tế.</p></div>
+  <div class="list">
+   <div class="item"><span class="num">01</span> Đúng logic, không chữa cháy mù</div>
+   <div class="item"><span class="num">02</span> Giữ nguyên URL / không sửa BE nếu không thể</div>
+   <div class="item"><span class="num">03</span> Tên biến, ID, format phải nhất quán</div>
+   <div class="item"><span class="num">04</span> Spoiler phải đúng lúc, không nửa vời</div>
+   <div class="item"><span class="num">05</span> Đừng tô hồng; nói thẳng và có căn cứ</div>
+  </div>
+ </div>
+ <div class="sub">Điểm chung: ghét câu trả lời nghe hay nhưng không giải quyết được việc.</div>
+</section>
+
+<section class="story s9" data-name="Khoảnh khắc vô tri">
+ <div class="top"><span>08 — CHAOTIC MOMENTS</span><span>09/13</span></div>
+ <div>
+  <p class="kicker">Những cú chuyển chủ đề không báo trước</p><h2>Não vừa build.<br>Não vừa bay.</h2>
+  <div class="card"><p class="quote">“Ai là người sáng tạo ra cái máy này, não chắc to bằng cái thúng mất.”</p><p class="mini">Đang nói về máy móc khoa học, rồi chuyển sang ai chi tiền cho nghiên cứu không tạo doanh thu ngay.</p></div>
+  <div class="card"><p class="quote">“Con chó mực đang đọc sách trên đồng cỏ.”</p><p class="mini">Một cú rẽ nghệ thuật giữa chuỗi câu hỏi kỹ thuật và triết học.</p></div>
+  <p>Và những pha hỏi rất đời: đường phèn mật mía, nước vối, sữa rửa mặt, túi du lịch, xe máy, mèo đen.</p>
+ </div>
+ <div class="sub">Tò mò không phân biệt lĩnh vực. Chủ đề nào cũng có thể được gọi lên bảng.</div>
+</section>
+
+<section class="story s10 darktext" data-name="Tính cách">
+ <div class="top"><span>09 — PERSONALITY MIX</span><span>10/13</span></div>
+ <div>
+  <p class="kicker">Chân dung qua cách đặt câu hỏi</p><h2>Trầm. Thẳng.<br>Hiếu kỳ có hệ thống.</h2>
+  <div class="list">
+   <div><div class="item">01 · Tự chủ</div><div class="bar"><i style="--w:90%"></i></div></div>
+   <div><div class="item">02 · Thực tế</div><div class="bar"><i style="--w:94%"></i></div></div>
+   <div><div class="item">03 · Tò mò</div><div class="bar"><i style="--w:98%"></i></div></div>
+   <div><div class="item">04 · Cầu toàn ở chi tiết</div><div class="bar"><i style="--w:86%"></i></div></div>
+   <div><div class="item">05 · Kiên nhẫn với thứ mình muốn hiểu</div><div class="bar"><i style="--w:82%"></i></div></div>
+  </div>
+  <p class="mini">Không phải kết quả trắc nghiệm hay đánh giá tâm lý — đây là ấn tượng từ cách bạn học, hỏi, sửa và phản biện.</p>
+ </div>
+ <div class="sub">Bạn không cần được khen cho vui. Bạn cần câu trả lời đúng, rõ và dùng được.</div>
+</section>
+
+<section class="story s11 darktext" data-name="Ngoài công việc">
+ <div class="top"><span>10 — SIDE QUESTS</span><span>11/13</span></div>
+ <div>
+  <p class="kicker">Nhân vật chính còn có side quest</p><h2>Không chỉ có ticket Jira.</h2>
+  <div class="list">
+   <div class="item">🧶 Thoay made — shop handmade, vòng cổ và móc khóa</div>
+   <div class="item">🌧️ Ý tưởng kênh YouTube ambient học tập/ngủ</div>
+   <div class="item">📖 Blog dịch truyện và chia sẻ kiến thức</div>
+   <div class="item">🤖 AI Book Translator — MVP dịch sách bằng AI</div>
+   <div class="item">🏍️ Mơ một chiếc xe đen/xám có cá tính</div>
+   <div class="item">📱 Kindle — đọc tập trung, không biến thành tablet</div>
+  </div>
+  <div class="card"><p class="quote">Có rất nhiều thứ muốn làm. Nhưng vẫn muốn làm cho ra hồn.</p></div>
+ </div>
+ <div class="sub">Một người đi làm dev, nhưng không muốn cuộc sống chỉ có mỗi công việc.</div>
+</section>
+
+<section class="story s12 darktext" data-name="Bản sắc">
+ <div class="top"><span>11 — YOUR SIGNATURE</span><span>12/13</span></div>
+ <div>
+  <p class="kicker">Nếu gói lại thành một archetype</p><h2>THE CURIOUS<br>OPTIMIZER.</h2>
+  <p>Người luôn hỏi thêm một câu để nhìn thấy cấu trúc phía sau sự việc. Không thích học vẹt, không thích câu trả lời chung chung, và thường muốn biết cả ngoại lệ.</p>
+  <div class="card"><div class="quote">“Hiểu bản chất trước. Rồi mới quyết định làm gì.”</div></div>
+  <div class="pills"><span class="pill">logic-first</span><span class="pill">independent</span><span class="pill">quietly ambitious</span><span class="pill">detail hunter</span></div>
+ </div>
+ <div class="sub">Một bản sắc được tạo từ sự tò mò, tiêu chuẩn rõ ràng và khả năng đổi tab rất nhanh.</div>
+</section>
+
+<section class="story s13" data-name="Kết">
+ <div class="top"><span>12 — THE LAST SLIDE</span><span>13/13</span></div>
+ <div>
+  <div class="stamp">✦ 2026 · ChatGPT Wrapped</div>
+  <h1>THẢO,<br>IN A<br>NUTSHELL.</h1>
+  <p>Vừa đọc Plato, vừa debug API. Vừa săn sách giảm giá, vừa muốn đọc hết đống sách cũ. Vừa cần câu trả lời ngắn, vừa không bỏ qua bất kỳ câu “thế còn…” nào.</p>
+  <div class="card"><p class="quote">Bạn không hỏi để có thêm thông tin.<br>Bạn hỏi để hiểu mình đang nhìn vào thứ gì.</p></div>
+  <p class="mini">Cảm ơn vì đã đem cả những câu hỏi rất sâu lẫn những cú rẽ rất vô tri đến đây.</p>
+ </div>
+ <div><p class="sub">Dựa trên lịch sử trò chuyện và ngữ cảnh còn truy xuất được đến 04.12.2026. Không phải bản xuất dữ liệu đầy đủ; các thanh và thứ hạng mang tính biên tập, không phải số liệu đo lường.</p><p class="hint">END OF RECAP · KEEP ASKING WHY</p></div>
+</section>
+
+<div class="footer">
+ <span class="hint" id="counter">01 / 13 · MỞ MÀN</span>
+ <div class="controls"><button class="ctrl" id="prev" aria-label="Story trước" disabled>←</button><button class="ctrl" id="next" aria-label="Story tiếp theo">→</button></div>
+</div>
+</main>
+<script>
+const stories=[...document.querySelectorAll('.story')], progress=document.getElementById('progress'), counter=document.getElementById('counter');
+let index=0;
+stories.forEach((s,i)=>{const seg=document.createElement('span');seg.innerHTML='<b></b>';progress.appendChild(seg);seg.addEventListener('click',()=>go(i));});
+const segments=[...progress.children];
+function go(n){
+ index=Math.max(0,Math.min(stories.length-1,n));
+ stories.forEach((s,i)=>s.classList.toggle('active',i===index));
+ segments.forEach((s,i)=>{s.classList.toggle('done',i<index);s.classList.toggle('current',i===index);s.querySelector('b').style.width=i<index?'100%':'0'});
+ counter.textContent=String(index+1).padStart(2,'0')+' / '+stories.length+' · '+stories[index].dataset.name.toUpperCase();
+ document.getElementById('prev').disabled=index===0;
+ document.getElementById('next').textContent=index===stories.length-1?'↻':'→';
+}
+document.getElementById('prev').addEventListener('click',()=>go(index-1));
+document.getElementById('next').addEventListener('click',()=>go(index===stories.length-1?0:index+1));
+let startX=null;
+document.querySelector('.deck').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX},{passive:true});
+document.querySelector('.deck').addEventListener('touchend',e=>{if(startX===null)return;const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)go(index+(dx<0?1:-1));startX=null},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();go(index+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(index-1)}});
+go(0);
+</script>
+</body></html>
